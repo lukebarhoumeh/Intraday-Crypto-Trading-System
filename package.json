@@ -1,0 +1,13 @@
+﻿{
+  "name": "atlas",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.12.2",
+  "scripts": {
+    "dev": "pnpm --filter @atlas/core-node dev",
+    "build": "pnpm --filter @atlas/core-node build",
+    "start:paper": "pnpm --filter @atlas/core-node start:paper",
+    "start:live": "pnpm --filter @atlas/core-node start:live"
+  }
+}
+

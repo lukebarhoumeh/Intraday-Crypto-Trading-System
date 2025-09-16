@@ -1,0 +1,13 @@
+﻿Project: Atlas Intraday Crypto Trading Bot
+Root: ./atlas
+Rules:
+  - Prefer pnpm (Node 20).
+  - Work only inside atlas/ unless explicitly asked.
+  - Logs: JSONL in atlas/var/logs, bars csv in atlas/var/bars, models in atlas/var/models, state in atlas/var/state.
+  - Keep safety rails: no averaging down, enforce kill switch, daily stop, heat <= 3%.
+  - Always validate config/env with zod schemas before use.
+  - Use UTC for time calculations; floor bars to timeframe boundaries.
+  - Maintain structured logging (JSON) and redact secrets before writing.
+  - For failures, prefer targeted fixes; never rewrite unrelated files.
+  - When told "Run Sprint N", open docs/sprints.md, implement block N only, confirm DoD.
+  - Add unit tests alongside feature math when deterministic vectors available.

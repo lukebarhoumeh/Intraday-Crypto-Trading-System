@@ -1,0 +1,41 @@
+﻿# Live Trading Configuration
+mode: live
+exchange: coinbase-advanced
+symbols: [BTC-USD, ETH-USD]
+bars:
+  tf_primary: 5m
+risk:
+  per_trade_risk_bp: 60
+  max_heat_bp: 250
+  daily_stop_R: -2.0
+signals:
+  breakout:
+    enabled: true
+    adx_min: 20
+    donchian_n: 20
+    atr_pctile_min: 0.65
+  vwap_mr:
+    enabled: true
+    z_abs_min: 1.0
+    adx_max: 12
+meta:
+  enabled: true
+  threshold: 0.65
+  model_path: ./var/models/metalabel_latest.onnx
+execution:
+  prefer_post_only: true
+  partial_tp_R: 1.0
+  trail_atr_mult: 1.2
+  twap:
+    slice_secs: 8
+    max_duration_secs: 120
+killswitch:
+  spread_pctile_max: 0.95
+  atr_burst_mult: 2.5
+limits:
+  min_order_usd: 50
+  per_symbol_usd_cap: 400
+logging:
+  level: info
+  max_file_size: 10485760
+  max_files: 10
